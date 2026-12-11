@@ -1,0 +1,76 @@
+﻿
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'avg<400' avg=638.95ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=23.89%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 8407   129.931761/s
+    checks_succeeded...: 76.10% 6398 out of 8407
+    checks_failed......: 23.89% 2009 out of 8407
+
+    ✓ POST /auth/register - status 201
+    ✓ POST /auth/login - status 200
+    ✓ GET /products - status 200
+    ✓ GET /search/products - status 200
+    ✓ POST /cart/items - status 201
+    ✗ POST /orders - status 201
+      ↳  9% — ✓ 118 / ✗ 1083
+    ✗ GET /orders - status 200
+      ↳  22% — ✓ 275 / ✗ 926
+
+    CUSTOM
+    get_orders_duration............: avg=62.061651   min=44.3448  med=61.8279   max=86.1877   p(90)=73.7237   p(95)=79.6294   p(99)=82.4522  
+    get_orders_failed..............: 77.10% 926 out of 1201
+    get_orders_reqs................: 1201   18.56168/s
+    get_products_duration..........: avg=2318.220233 min=51.6995  med=2502.9381 max=2538.2429 p(90)=2513.6238 p(95)=2515.9546 p(99)=2520.5149
+    get_products_failed............: 0.00%  0 out of 1201
+    get_products_reqs..............: 1201   18.56168/s
+    get_search_products_duration...: avg=1996.677263 min=50.8247  med=2005.815  max=2035.7424 p(90)=2018.6747 p(95)=2022.5638 p(99)=2031.4501
+    get_search_products_failed.....: 0.00%  0 out of 1201
+    get_search_products_reqs.......: 1201   18.56168/s
+    post_auth_login_duration.......: avg=14.303984   min=0.361    med=14.9399   max=29.4924   p(90)=16.3935   p(95)=17.1889   p(99)=20.801   
+    post_auth_login_failed.........: 0.00%  0 out of 1201
+    post_auth_login_reqs...........: 1201   18.56168/s
+    post_auth_register_duration....: avg=17.637299   min=2.6229   med=17.1994   max=34.9957   p(90)=21.6602   p(95)=23.0458   p(99)=27.0508  
+    post_auth_register_failed......: 0.00%  0 out of 1201
+    post_auth_register_reqs........: 1201   18.56168/s
+    post_cart_items_duration.......: avg=2.382887    min=0        med=0.5968    max=26.6779   p(90)=5.3219    p(95)=15.5815   p(99)=20.7074  
+    post_cart_items_failed.........: 0.00%  0 out of 1201
+    post_cart_items_reqs...........: 1201   18.56168/s
+    post_orders_duration...........: avg=61.955712   min=39.6548  med=60.5898   max=94.4382   p(90)=75.9468   p(95)=79.4559   p(99)=82.4035  
+    post_orders_failed.............: 90.17% 1083 out of 1201
+    post_orders_reqs...............: 1201   18.56168/s
+
+    HTTP
+    http_req_duration..............: avg=638.95ms    min=0s       med=54.51ms   max=2.53s     p(90)=2.5s      p(95)=2.5s      p(99)=2.51s    
+      { expected_response:true }...: avg=820.04ms    min=0s       med=18.76ms   max=2.53s     p(90)=2.5s      p(95)=2.5s      p(99)=2.51s    
+    http_req_failed................: 23.89% 2009 out of 8408
+    http_reqs......................: 8408   129.947217/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.47s       min=251.62ms med=4.67s     max=4.74s     p(90)=4.69s     p(95)=4.71s     p(99)=4.72s    
+    iterations.....................: 1201   18.56168/s
+    vus............................: 15     min=13           max=94 
+    vus_max........................: 100    min=100          max=100
+
+    NETWORK
+    data_received..................: 11 MB  173 kB/s
+    data_sent......................: 1.8 MB 27 kB/s
+
+
+
+k6 : time="2026-12-09T10:20:38-03:00" level=error msg="thresholds on metrics 'http_req_duration, http_req_failed' have 
+been crossed"
+No linha:1 caractere:783
++ ... LOR="true"; k6 run --quiet --out csv=resultados/requisicoes-modelo-ab ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-0...e been crossed":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
